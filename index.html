@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="TypingTestApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Typing Speed Tester</title>
+  <link rel="stylesheet" href="C:\Users\DSi\Desktop\texttyping\style.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="C:\Users\DSi\Desktop\texttyping\app.js"></script>
+</head>
+<body ng-controller="TypingController">
+  <div class="container">
+    <h1>Typing Speed Tester</h1>
+
+    <div class="paragraph-box">
+      {{ testParagraph }}
+    </div>
+
+    <textarea ng-model="userInput" ng-change="startTest()" placeholder="Start typing here..." ng-disabled="testFinished"></textarea>
+
+    <div class="stats">
+      <p>WPM: {{ wpm }}</p>
+      <p>Accuracy: {{ accuracy }}%</p>
+      <p>Time Remaining: {{ timeLeft }}s</p>
+    </div>
+
+    <div class="results" ng-if="testFinished">
+      <h3>Test Completed!</h3>
+      <p>WPM: {{ wpm }}</p>
+      <p>Accuracy: {{ accuracy }}%</p>
+      <p>Total Words Typed: {{ wordCount }}</p>
+      <p>Total Errors: {{ errorCount }}</p>
+    </div>
+
+    <button ng-click="resetTest()">Restart</button>
+  </div>
+</body>
